@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11 -g
 
-SOURCE = indexer_hash.c
+SOURCE = indexer.c
 
 TARGET = indexer
 
