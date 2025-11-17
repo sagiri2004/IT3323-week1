@@ -1,0 +1,14 @@
+# Build artifacts
+build/
+*.o
+*.obj
+*.exe
+*.out
+
+# Editor and tooling metadata
+.vscode/
+*.log
+
+# OS junk
+Thumbs.db
+Desktop.ini
