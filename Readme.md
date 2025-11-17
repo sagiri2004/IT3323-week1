@@ -15,6 +15,7 @@ make run FILE=alice30.txt
 ```
 - Tham số `FILE` là tên tệp đầu vào; mặc định là `vanban.txt`.
 - Có thể thay thế bằng bất kỳ tệp văn bản khác trong thư mục.
+- Kết quả vừa in ra màn hình, vừa được ghi vào `index_output.txt`.
 
 ## Dọn dẹp
 ```bash

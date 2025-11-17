@@ -8,6 +8,7 @@
 #define MAX_STOP_WORDS 1000
 #define HASH_TABLE_SIZE 20000 
 #define INITIAL_LINE_CAPACITY 8 
+#define OUTPUT_FILENAME "index_output.txt"
 
 typedef struct {
     char word[MAX_WORD_LEN];
@@ -176,6 +177,19 @@ int compareWordEntries(const void* a, const void* b) {
     return strcmp(entryA->word, entryB->word);
 }
 
+void printEntryToStream(FILE* stream, const WordEntry* entry) {
+    if (stream == NULL) {
+        return;
+    }
+
+    fprintf(stream, "%s %d", entry->word, entry->count);
+
+    for (int j = 0; j < entry->lineCount; j++) {
+        fprintf(stream, ",%d", entry->lines[j]);
+    }
+    fprintf(stream, "\n");
+}
+
 void printIndex() {
     WordEntry* sortedEntries[globalWordCount];
     int count = 0;
@@ -191,15 +205,20 @@ void printIndex() {
 
     qsort(sortedEntries, globalWordCount, sizeof(WordEntry*), compareWordEntries);
 
+    FILE* outputFile = fopen(OUTPUT_FILENAME, "w");
+    if (outputFile == NULL) {
+        perror("Error: Cannot open output file '" OUTPUT_FILENAME "'");
+    }
+
     for (int i = 0; i < globalWordCount; i++) {
         WordEntry* entry = sortedEntries[i];
-        
-        printf("%s %d", entry->word, entry->count);
-        
-        for (int j = 0; j < entry->lineCount; j++) {
-            printf(",%d", entry->lines[j]);
-        }
-        printf("\n");
+
+        printEntryToStream(stdout, entry);
+        printEntryToStream(outputFile, entry);
+    }
+
+    if (outputFile != NULL) {
+        fclose(outputFile);
     }
 }
 
